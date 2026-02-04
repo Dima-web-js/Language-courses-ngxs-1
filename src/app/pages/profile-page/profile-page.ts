@@ -5,8 +5,8 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 import { Router } from '@angular/router';
-import { ProfileStore } from '../../shared/store/profile.store';
-import { AuthStore } from '../../shared/store/auth.store';
+import { ProfileStore } from '../../shared/store/profile/profile.store';
+import { AuthStore } from '../../shared/store/auth/auth.store';
 
 @Component({
   selector: 'app-profile-page',

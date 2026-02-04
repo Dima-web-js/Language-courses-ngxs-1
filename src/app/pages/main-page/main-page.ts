@@ -5,7 +5,7 @@ import { CourseListItem } from '../../shared/interfaces/course.model';
 import { Router } from '@angular/router';
 import { TranslocoModule } from '@jsverse/transloco';
 import { ALL_FILTER_VALUE, Filters } from '../../shared/ui/filters/filters';
-import { CoursesStore } from '../../shared/store/courses.store';
+import { CoursesStore } from '../../shared/store/courses/courses.store';
 
 @Component({
   selector: 'app-main-page',

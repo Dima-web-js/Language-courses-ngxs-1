@@ -1,7 +1,7 @@
 import { inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { CanActivateFn, Router } from '@angular/router';
-import { AuthStore } from '../store/auth.store';
+import { AuthStore } from '../store/auth/auth.store';
 
 export const authGuard: CanActivateFn = () => {
   const platformId = inject(PLATFORM_ID);

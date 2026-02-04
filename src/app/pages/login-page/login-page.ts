@@ -13,7 +13,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatCardModule } from '@angular/material/card';
 import { TranslocoModule } from '@jsverse/transloco';
 import { LoginFormData } from '../../shared/interfaces/login-form.model';
-import { AuthStore } from '../../shared/store/auth.store';
+import { AuthStore } from '../../shared/store/auth/auth.store';
 
 
 @Component({

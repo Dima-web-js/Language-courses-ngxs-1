@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { AuthStore } from './shared/store/auth.store';
+import { AuthStore } from './shared/store/auth/auth.store';
 
 
 @Component({

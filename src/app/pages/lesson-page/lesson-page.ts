@@ -12,7 +12,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { TranslocoModule } from '@jsverse/transloco';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { CoursesStore } from '../../shared/store/courses.store';
+import { CoursesStore } from '../../shared/store/courses/courses.store';
 
 @Component({
   selector: 'app-lesson-page',
@@ -46,7 +46,7 @@ export class LessonPage implements OnInit {
     if (!Number.isNaN(courseId) && !Number.isNaN(lessonId)) {
       this.courseId.set(courseId);
       this.lessonId.set(lessonId);
-      this.coursesStore.loadLesson({ courseId, lessonId });
+      this.coursesStore.loadLesson(courseId, lessonId);
     }
   }
 

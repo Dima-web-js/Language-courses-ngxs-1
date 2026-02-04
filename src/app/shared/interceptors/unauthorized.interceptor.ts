@@ -18,7 +18,11 @@ export const unauthorizedInterceptor: HttpInterceptorFn = (req, next) => {
         !router.url.includes('/login') &&
         isPlatformBrowser(platformId)
       ) {
+        console.warn('[Unauthorized Interceptor] 401 error detected, logging out user');
         authService.logout();
+        router.navigate(['/login'], {
+          queryParams: { returnUrl: router.url }
+        });
       }
       return throwError(() => err);
     })

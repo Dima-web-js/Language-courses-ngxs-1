@@ -9,7 +9,13 @@ import { authTokenInterceptor } from './shared/interceptors/auth-token.intercept
 import { cacheInterceptor } from './shared/interceptors/cache.interceptor';
 import { unauthorizedInterceptor } from './shared/interceptors/unauthorized.interceptor';
 import { TranslocoHttpLoader } from './transloco-loader';
-import { provideStoreDevtools } from '@ngrx/store-devtools';
+import { withNgxsReduxDevtoolsPlugin } from '@ngxs/devtools-plugin';
+import { withNgxsLoggerPlugin } from '@ngxs/logger-plugin';
+import { withNgxsStoragePlugin } from '@ngxs/storage-plugin';
+import { provideStore } from '@ngxs/store';
+import { AuthState } from './shared/store/auth/auth.state';
+import { ProfileState } from './shared/store/profile/profile.state';
+import { CoursesState } from './shared/store/courses/courses.state';
 
 const LANG_STORAGE_KEY = 'app-lang';
 
@@ -49,6 +55,11 @@ export const appConfig: ApplicationConfig = {
         deps: [TranslocoService],
         multi: true,
     },
-    provideStoreDevtools({ maxAge: 25, logOnly: !isDevMode() })
+    provideStore(
+      [AuthState, ProfileState, CoursesState],
+      withNgxsReduxDevtoolsPlugin({ disabled: !isDevMode() }),
+      withNgxsLoggerPlugin({ disabled: !isDevMode(), collapsed: false }),
+      withNgxsStoragePlugin({ keys: ['auth'] })
+    )
 ],
 };

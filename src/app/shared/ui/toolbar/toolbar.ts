@@ -6,7 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { TranslocoModule } from '@jsverse/transloco';
 import { LanguageSwitcherComponent } from '../language-switcher/language-switcher';
-import { AuthStore } from '../../store/auth.store';
+import { AuthStore } from '../../store/auth/auth.store';
 
 @Component({
   selector: 'app-toolbar',

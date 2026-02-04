@@ -7,7 +7,7 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { MatButtonModule } from '@angular/material/button';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { CoursesStore } from '../../shared/store/courses.store';
+import { CoursesStore } from '../../shared/store/courses/courses.store';
 
 @Component({
   selector: 'app-course-page',

@@ -5,8 +5,13 @@
     "packageManager": "npm"
   },
   "newProjectRoot": "projects",
+  "schematics": {
+    "@schematics/angular:component": {
+      "style": "scss"
+    }
+  },
   "projects": {
-    "language-courses-ngxs-new": {
+    "language-courses": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -22,10 +27,18 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "**/*",
+                "input": "src/assets",
+                "output": "/assets"
               }
             ],
             "styles": [
-              "src/styles.css"
+              "src/material-theme.scss",
+              
+
+              "src/styles.scss"
             ],
             "server": "src/main.server.ts",
             "outputMode": "server",
@@ -35,6 +48,8 @@
           },
           "configurations": {
             "production": {
+              "optimization": true,
+              "sourceMap": false,
               "budgets": [
                 {
                   "type": "initial",
@@ -61,10 +76,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "language-courses-ngxs-new:build:production"
+              "buildTarget": "language-courses:build:production"
             },
             "development": {
-              "buildTarget": "language-courses-ngxs-new:build:development"
+              "buildTarget": "language-courses:build:development"
             }
           },
           "defaultConfiguration": "development"

@@ -1,0 +1,57 @@
+<app-filters
+  ngSkipHydration
+  [themeOptions]="themeOptions()"
+  [languageOptions]="languageOptions"
+  [selectedTheme]="selectedTheme()"
+  [selectedLevel]="selectedLevel()"
+  [selectedLanguage]="selectedLanguage()"
+  (searchChange)="onSearchChange($event)"
+  (themeChange)="onThemeChange($event)"
+  (levelChange)="onLevelChange($event)"
+  (languageChange)="onLanguageChange($event)"
+></app-filters> 
+
+<div class="container max-h-[75vh] overflow-auto">
+  @if (coursesStore.loading()) {
+    <div class="loading-wrapper">
+      <mat-spinner diameter="48"></mat-spinner>
+      <p transloco="Загрузка курсов..."></p>
+    </div>
+  } @else {
+  <table mat-table [dataSource]="dataSource" class="mat-elevation-z8">
+    <ng-container matColumnDef="name">
+      <th mat-header-cell *matHeaderCellDef transloco="Название курса"></th>
+      <td mat-cell *matCellDef="let element">{{ element.name }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="category">
+      <th mat-header-cell *matHeaderCellDef transloco="Категория"></th>
+      <td mat-cell *matCellDef="let element">{{ element.category }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="rate">
+      <th mat-header-cell *matHeaderCellDef transloco="Рейтинг"></th>
+      <td mat-cell *matCellDef="let element">{{ element.rate }}/5</td>
+    </ng-container>
+
+    <ng-container matColumnDef="author">
+      <th mat-header-cell *matHeaderCellDef transloco="Автор"></th>
+      <td mat-cell *matCellDef="let element">{{ element.author }}</td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr
+      mat-row
+      *matRowDef="let row; columns: displayedColumns;"
+      (click)="openCourse(row.id)"
+      class="clickable-row"
+    ></tr>
+
+    <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell" colspan="4">
+        <ng-container transloco="Не найдено курсов по запросу"></ng-container> "{{ searchFilterText }}"
+      </td>
+    </tr>
+  </table>
+  }
+</div>

@@ -12,6 +12,7 @@ import { TranslocoHttpLoader } from './transloco-loader';
 import { withNgxsReduxDevtoolsPlugin } from '@ngxs/devtools-plugin';
 import { withNgxsLoggerPlugin } from '@ngxs/logger-plugin';
 import { withNgxsStoragePlugin } from '@ngxs/storage-plugin';
+// провайд стора и импорт состояний
 import { provideStore } from '@ngxs/store';
 import { AuthState } from './shared/store/auth/auth.state';
 import { ProfileState } from './shared/store/profile/profile.state';
@@ -55,11 +56,12 @@ export const appConfig: ApplicationConfig = {
         deps: [TranslocoService],
         multi: true,
     },
+    // провайд стора и импорт состояний
     provideStore(
       [AuthState, ProfileState, CoursesState],
       withNgxsReduxDevtoolsPlugin({ disabled: !isDevMode() }),
       withNgxsLoggerPlugin({ disabled: !isDevMode(), collapsed: false }),
       withNgxsStoragePlugin({ keys: ['auth'] })
     )
-],
+  ],
 };
